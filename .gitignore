@@ -1,0 +1,18 @@
+# Secrets and local config: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets.*
+config.local.*
+.netlify/
+.vercel/
+.wrangler/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
