@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#FAF7F2"/>
-  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#E4DDD3" stroke-width="2"/>
-  <text x="80" y="140" font-family="Georgia, serif" font-size="26" letter-spacing="5" fill="#7C5B1F">WEB DESIGN &amp; LOCAL SEO</text>
-  <text x="80" y="300" font-family="Georgia, serif" font-size="92" fill="#231A15">Λιγότερα λόγια.</text>
-  <text x="80" y="410" font-family="Georgia, serif" font-size="92" fill="#231A15">Περισσότεροι πελάτες.</text>
-  <rect x="80" y="470" width="90" height="3" fill="#B8924A"/>
-  <text x="80" y="540" font-family="Georgia, serif" font-size="40" fill="#63564E">Aurelian Digital</text>
+  <rect width="1200" height="630" fill="#F5F8FA"/>
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#D3DEE7" stroke-width="2"/>
+  <text x="80" y="140" font-family="Georgia, serif" font-size="26" letter-spacing="5" fill="#15606E">WEB DESIGN &amp; LOCAL SEO</text>
+  <text x="80" y="300" font-family="Georgia, serif" font-size="92" fill="#0F2A4A">Λιγότερα λόγια.</text>
+  <text x="80" y="410" font-family="Georgia, serif" font-size="92" fill="#0F2A4A">Περισσότεροι πελάτες.</text>
+  <rect x="80" y="470" width="90" height="3" fill="#1A7F90"/>
+  <text x="80" y="540" font-family="Georgia, serif" font-size="40" fill="#4E6178">Aurelian Digital</text>
 </svg>
