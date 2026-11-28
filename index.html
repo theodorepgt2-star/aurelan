@@ -423,6 +423,20 @@ dialog::backdrop{background:rgba(35,26,21,.55)}
 .pack{display:grid;text-align:left}
 .packs{text-align:left}
 @media(max-width:767px){.pack .flag{position:static;justify-self:start;top:auto;right:auto;margin-bottom:4px}}
+
+
+/* rhythm: one dark band, one accent band */
+.dark-band{background:var(--ink);color:var(--cream-on-ink);border-top:0}
+.dark-band h2{color:var(--cream-on-ink)}
+.dark-band .sec-head p,.dark-band .step p,.dark-band .step .t{color:#d9cfc4}
+.dark-band .step .n{color:var(--gold)}
+.dark-band .steps,.dark-band .step{border-color:#3a2d25}
+.cta-band{background:var(--gold);color:var(--ink);padding-block:36px}
+.cta-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.cta-t{font:500 clamp(1.3rem,2.6vw,1.8rem)/1.25 var(--f-head)}
+.cta-b{background:var(--ink);border-color:var(--ink);color:var(--cream-on-ink)}
+.cta-b:hover{background:#3a2d25}
+@media(max-width:767px){.cta-in{flex-direction:column;align-items:flex-start}.cta-b{width:100%}}
 </style>
 
 <header class="hdr">
@@ -618,8 +632,16 @@ dialog::backdrop{background:rgba(35,26,21,.55)}
   </div>
 </section>
 
+<!-- 4b · CTA BAND -->
+<section class="cta-band" aria-label="Free mockup">
+  <div class="wrap cta-in">
+    <p class="cta-t"><span class="el">Θέλεις πρώτα να δεις το site σου;</span><span class="en">Want to see your site first?</span></p>
+    <a class="btn cta-b" href="#contact" data-pick="mockup"><span class="el">Δωρεάν mockup</span><span class="en">Free mockup</span></a>
+  </div>
+</section>
+
 <!-- 5 · PROCESS -->
-<section class="sec" id="process">
+<section class="sec dark-band" id="process">
   <div class="wrap">
     <div class="sec-head rv">
       <h2><span class="el">Τρία βήματα. Εσύ συνεχίζεις τη δουλειά σου.</span><span class="en">Three steps. You keep running your business.</span></h2>
