@@ -453,6 +453,7 @@ dialog::backdrop{background:rgba(35,26,21,.55)}
 .stars{color:var(--gold-ink);letter-spacing:.12em;font-size:.95rem}
 .stars.big{font-size:1.25rem;color:var(--gold);margin-bottom:14px}
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
+.stars b{font-weight:inherit;color:inherit}
 </style>
 
 <header class="hdr">
@@ -544,14 +545,14 @@ dialog::backdrop{background:rgba(35,26,21,.55)}
 </div>
 <div class="wrap stats" aria-label="Projects and stars">
   <div class="stat">
-    <b>1</b>
+    <b data-count="1">1</b>
     <span>Projects</span>
     <small><span class="el">Ολοκληρωμένο έργο πελάτη</span><span class="en">Completed client project</span></small>
   </div>
   <div class="stat">
     <b>5.0</b>
     <span>Stars</span>
-    <small class="stars" aria-label="5 από 5 αστέρια"><span aria-hidden="true">★★★★★</span> <span class="el">από 1 κριτική</span><span class="en">from 1 review</span></small>
+    <small class="stars" aria-label="5 από 5 αστέρια"><span aria-hidden="true">★★★★★</span> <span class="el">από <b data-count="1">1</b> κριτική</span><span class="en">from <b data-count="1">1</b> review</span></small>
   </div>
 </div>
 
@@ -1214,5 +1215,27 @@ dialog::backdrop{background:rgba(35,26,21,.55)}
   window.addEventListener('resize',pad);
   var c0=readConsent();
   if(c0){applyConsent(c0.analytics,c0.marketing)}else{showBanner()}
+})();
+</script>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('[data-count]');
+  if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function run(el){
+    var end=parseInt(el.getAttribute('data-count'),10),start=null,dur=1100;
+    el.textContent='0';
+    function frame(t){
+      if(start===null)start=t;
+      var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=String(Math.round(end*e));
+      if(p<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){run(en.target);io.unobserve(en.target)}});
+  },{threshold:.6});
+  els.forEach(function(el){io.observe(el)});
 })();
 </script>
