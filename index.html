@@ -268,9 +268,6 @@ html[lang="el"] .lang [data-set="el"],html[lang="en"] .lang [data-set="en"]{back
 .fstep i{flex:1;height:3px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
 .fstep i::after{content:"";position:absolute;inset:0;width:50%;background:var(--gold);transition:width .3s}
 .formcard[data-step="2"] .fstep i::after{width:100%}
-.calbox{margin-top:26px}
-.calbox h3{font-size:1.2rem;margin-bottom:12px}
-#cal-inline{width:100%;min-height:600px;overflow:auto}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:18px;min-width:0}
 legend{padding:0}
 label.l,.lab{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
@@ -799,10 +796,6 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
         <button class="mini" id="copynum" type="button"><span class="el">Αντιγραφή</span><span class="en">Copy</span></button>
         <span id="copied" role="status" style="color:var(--gold)"></span>
       </div>
-      <div id="cal-block" class="calbox" hidden>
-        <h3><span class="el">Κλείσε σύντομη κλήση</span><span class="en">Book a short call</span></h3>
-        <div id="cal-inline"></div>
-      </div>
       <p style="margin-top:14px;color:#9FB2C2;font-size:.9rem">hello@aureliandigital.gr</p>
     </div>
 
@@ -1041,15 +1034,6 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   var root=document.documentElement;
   var NUM_INTL='306994661658', NUM_SHOW='+30 699 466 1658', MAIL='hello@aureliandigital.gr';
   var WEBHOOK_URL=''; /* optional: set to your endpoint (e.g. Make/Zapier/n8n) to also POST leads as JSON */
-  var CAL_USER='theodore-pgt-cgbzo0'; /* your cal.com username. Leave empty to hide the booking embed */
-  var CAL_EVENT='30min'; /* slug of the event type in cal.com */
-  if(CAL_USER){
-    document.getElementById('cal-block').hidden=false;
-    (function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement('script')).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var ns=ar[1];api.q=api.q||[];typeof ns==='string'?(cal.ns[ns]=cal.ns[ns]||api,p(cal.ns[ns],ar),p(cal,['initNamespace',ns])):p(cal,ar);return}p(cal,ar)}})(window,'https://app.cal.com/embed/embed.js','init');
-    Cal('init',CAL_EVENT,{origin:'https://cal.com'});
-    Cal.ns[CAL_EVENT]('inline',{elementOrSelector:'#cal-inline',calLink:CAL_USER+'/'+CAL_EVENT,config:{layout:'month_view'}});
-    Cal.ns[CAL_EVENT]('ui',{hideEventTypeDetails:false,layout:'month_view'});
-  }
 
   function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
