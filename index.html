@@ -268,12 +268,9 @@ html[lang="el"] .lang [data-set="el"],html[lang="en"] .lang [data-set="en"]{back
 .fstep i{flex:1;height:3px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
 .fstep i::after{content:"";position:absolute;inset:0;width:50%;background:var(--gold);transition:width .3s}
 .formcard[data-step="2"] .fstep i::after{width:100%}
-.bk-days,.bk-times{display:grid;gap:8px;margin-top:8px}
-.bk-days{grid-template-columns:repeat(4,1fr)}
-.bk-times{grid-template-columns:repeat(4,1fr)}
-.bk-opt{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.bk-opt b{font-weight:600}
-.bk-opt[aria-checked="true"]{border-color:var(--gold);background:var(--gold);color:#fff}
+.calbox{margin-top:26px}
+.calbox h3{font-size:1.2rem;margin-bottom:12px}
+#cal-inline{width:100%;min-height:600px;overflow:auto}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:18px;min-width:0}
 legend{padding:0}
 label.l,.lab{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
@@ -802,6 +799,10 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
         <button class="mini" id="copynum" type="button"><span class="el">Αντιγραφή</span><span class="en">Copy</span></button>
         <span id="copied" role="status" style="color:var(--gold)"></span>
       </div>
+      <div id="cal-block" class="calbox" hidden>
+        <h3><span class="el">Κλείσε σύντομη κλήση</span><span class="en">Book a short call</span></h3>
+        <div id="cal-inline"></div>
+      </div>
       <p style="margin-top:14px;color:#9FB2C2;font-size:.9rem">hello@aureliandigital.gr</p>
     </div>
 
@@ -836,12 +837,6 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
 
         <fieldset data-s="2" hidden>
           <legend class="sr"><span class="el">Βήμα 2</span><span class="en">Step 2</span></legend>
-          <div role="group" aria-labelledby="slot-l">
-            <span class="lab" id="slot-l"><span class="el">Ημέρα και ώρα για σύντομη κλήση (20′)</span><span class="en">Day and time for a short call (20′)</span></span>
-            <div class="bk-days" id="days"></div>
-            <div class="bk-times" id="times"></div>
-            <p class="err" id="e-slot" role="alert"></p>
-          </div>
           <div>
             <label class="l" for="f-pack"><span class="el">Επιλεγμένο Πακέτο</span><span class="en">Selected package</span> <span class="opt">(<span class="el">προαιρετικό</span><span class="en">optional</span>)</span></label>
             <select id="f-pack" name="pack">
@@ -873,8 +868,8 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       </form>
 
       <div class="done" id="done" hidden aria-live="polite">
-        <h3><span class="el">Το αίτημα κλήσης είναι έτοιμο.</span><span class="en">Your call request is ready.</span></h3>
-        <p><span class="el">Για να επιβεβαιωθεί η ώρα, πάτα ένα από τα κουμπιά. Το μήνυμα είναι ήδη γραμμένο.</span><span class="en">To confirm the time, tap one of the buttons. The message is already written.</span></p>
+        <h3><span class="el">Τα στοιχεία σου είναι έτοιμα.</span><span class="en">Your details are ready.</span></h3>
+        <p><span class="el">Για να φτάσει το μήνυμα σε εμάς, πάτα ένα από τα κουμπιά. Το μήνυμα είναι ήδη γραμμένο.</span><span class="en">To get the message to us, tap one of the buttons. The message is already written.</span></p>
         <div class="sum" id="sum"></div>
         <div class="acts">
           <a class="btn" id="go-wa" href="#" target="_blank" rel="noopener"><span class="el">Συνέχισε στο WhatsApp</span><span class="en">Continue on WhatsApp</span></a>
@@ -1046,6 +1041,15 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   var root=document.documentElement;
   var NUM_INTL='306994661658', NUM_SHOW='+30 699 466 1658', MAIL='hello@aureliandigital.gr';
   var WEBHOOK_URL=''; /* optional: set to your endpoint (e.g. Make/Zapier/n8n) to also POST leads as JSON */
+  var CAL_USER=''; /* your cal.com username, e.g. 'aurelian'. Leave empty to hide the booking embed */
+  var CAL_EVENT='30min'; /* slug of the event type in cal.com */
+  if(CAL_USER){
+    document.getElementById('cal-block').hidden=false;
+    (function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement('script')).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var ns=ar[1];api.q=api.q||[];typeof ns==='string'?(cal.ns[ns]=cal.ns[ns]||api,p(cal.ns[ns],ar),p(cal,['initNamespace',ns])):p(cal,ar);return}p(cal,ar)}})(window,'https://app.cal.com/embed/embed.js','init');
+    Cal('init',CAL_EVENT,{origin:'https://cal.com'});
+    Cal.ns[CAL_EVENT]('inline',{elementOrSelector:'#cal-inline',calLink:CAL_USER+'/'+CAL_EVENT,config:{layout:'month_view'}});
+    Cal.ns[CAL_EVENT]('ui',{hideEventTypeDetails:false,layout:'month_view'});
+  }
 
   function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -1055,19 +1059,19 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
     el:{
       title:'Aurelian Digital · Ιστοσελίδες & τοπικό SEO στην Ελλάδα',
       desc:'Καθαρές, γρήγορες ιστοσελίδες, κρατήσεις και τοπικό SEO για επιχειρήσεις στην Ελλάδα. Δωρεάν mockup πριν αποφασίσεις.',
-      eName:'Γράψε το όνομά σου.',eBiz:'Διάλεξε είδος επιχείρησης.',ePhone:'Γράψε ένα έγκυρο τηλέφωνο (τουλάχιστον 10 ψηφία).',eSlot:'Διάλεξε μέρα και ώρα για την κλήση.',
+      eName:'Γράψε το όνομά σου.',eBiz:'Διάλεξε είδος επιχείρησης.',ePhone:'Γράψε ένα έγκυρο τηλέφωνο (τουλάχιστον 10 ψηφία).',
       eConsent:'Χρειάζεται η συγκατάθεσή σου για να συνεχίσουμε.',
       copied:'Αντιγράφηκε',copyFail:'Επίλεξε και αντίγραψε τον αριθμό',
-      hi:'Γεια σας, είμαι ',want:'Θα ήθελα: ',pack:'Πακέτο: ',phone:'Τηλέφωνο: ',biz:'Επιχείρηση: ',slot:'Κλήση: ',note:'Μήνυμα: ',
+      hi:'Γεια σας, είμαι ',want:'Θα ήθελα: ',pack:'Πακέτο: ',phone:'Τηλέφωνο: ',biz:'Επιχείρηση: ',note:'Μήνυμα: ',
       subj:'Αίτημα για δωρεάν mockup'
     },
     en:{
       title:'Aurelian Digital · Websites & local SEO in Greece',
       desc:'Clean, fast websites, booking setups and local SEO for businesses in Greece. A free mockup before you decide.',
-      eName:'Please enter your name.',eBiz:'Please choose a business type.',ePhone:'Please enter a valid phone number (at least 10 digits).',eSlot:'Choose a day and time for the call.',
+      eName:'Please enter your name.',eBiz:'Please choose a business type.',ePhone:'Please enter a valid phone number (at least 10 digits).',
       eConsent:'We need your consent to continue.',
       copied:'Copied',copyFail:'Select and copy the number',
-      hi:'Hello, I am ',want:'I would like: ',pack:'Package: ',phone:'Phone: ',biz:'Business: ',slot:'Call: ',note:'Message: ',
+      hi:'Hello, I am ',want:'I would like: ',pack:'Package: ',phone:'Phone: ',biz:'Business: ',note:'Message: ',
       subj:'Free mockup request'
     }
   };
@@ -1156,28 +1160,6 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   }
   $('#next').addEventListener('click',function(){if(validate1())goStep(2)});
   $('#back').addEventListener('click',function(){goStep(1)});
-
-  /* on-site call booking: next four working days (no Sundays), two times */
-  var booking={day:'',time:''};
-  var TIMES=['10:00','11:30','13:00','16:30'];
-  var DN_EL=['Κυρ','Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ'],DN_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  function mkOpt(html,key,val){var b=document.createElement('button');b.type='button';b.className='bk-opt';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.dataset[key]=val;b.innerHTML=html;return b}
-  function pickOpt(el){$$('[role=radio]',el.parentNode).forEach(function(x){x.setAttribute('aria-checked',x===el?'true':'false')})}
-  (function(){
-    var days=$('#days'),times=$('#times'),d=new Date(),n=0;
-    while(n<4){
-      d.setDate(d.getDate()+1);
-      if(d.getDay()===0) continue;
-      n++;
-      var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-      var wd=d.getDay();
-      days.appendChild(mkOpt('<span class="el">'+DN_EL[wd]+'</span><span class="en">'+DN_EN[wd]+'</span><b>'+d.getDate()+'</b>','day',iso));
-    }
-    TIMES.forEach(function(t){times.appendChild(mkOpt(t,'time',t))});
-    days.addEventListener('click',function(e){var b=e.target.closest('.bk-opt');if(!b)return;pickOpt(b);booking.day=b.dataset.day;setErr('e-slot','')});
-    times.addEventListener('click',function(e){var b=e.target.closest('.bk-opt');if(!b)return;pickOpt(b);booking.time=b.dataset.time;setErr('e-slot','')});
-  })();
-  function validateSlot(){var ok=!!(booking.day&&booking.time);setErr('e-slot',ok?'':'eSlot');return ok}
   $$('#lead input[type=text],#lead input[type=tel]').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(step===1&&validate1())goStep(2)}})});
 
   /* package / hero CTA pre-selection */
@@ -1192,15 +1174,13 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
     var lines=[t.hi+$('#f-name').value.trim()+'.',
       t.biz+(b?b.getAttribute('data-'+lang):''),
       t.pack+opt.getAttribute('data-'+lang),
-      t.phone+$('#f-phone').value.trim(),
-      t.slot+booking.day+' '+booking.time];
+      t.phone+$('#f-phone').value.trim()];
     var m=$('#f-msg').value.trim(); if(m) lines.push(t.note+m);
     return lines.join('\n');
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!validate1()){goStep(1);return}
-    if(!validateSlot()) return;
     var c=$('#f-consent');
     if(!c.checked){setErr('e-consent','eConsent');c.setAttribute('aria-invalid','true');c.focus();return}
     setErr('e-consent','');c.setAttribute('aria-invalid','false');
@@ -1213,7 +1193,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
     form.hidden=true;$('#done').hidden=false;
     $('.fstep').hidden=true;
     $('#done h3').setAttribute('tabindex','-1');$('#done h3').focus({preventScroll:false});
-    if(WEBHOOK_URL){try{fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#f-name').value,business:$('input[name=biz]:checked').value,phone:$('#f-phone').value,package:$('#f-pack').value,message:$('#f-msg').value,consent:true,slot:booking.day+' '+booking.time,lang:lang,ts:new Date().toISOString()})}).catch(function(){})}catch(x){}}
+    if(WEBHOOK_URL){try{fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#f-name').value,business:$('input[name=biz]:checked').value,phone:$('#f-phone').value,package:$('#f-pack').value,message:$('#f-msg').value,consent:true,lang:lang,ts:new Date().toISOString()})}).catch(function(){})}catch(x){}}
   });
   function copyText(txt,done,fail){
     var ok=function(){done&&done()};
