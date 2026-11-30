@@ -96,7 +96,7 @@ html[lang="el"] .lang [data-set="el"],html[lang="en"] .lang [data-set="en"]{back
 /* hero */
 .hero{padding-block:clamp(40px,7vw,88px) clamp(48px,7vw,96px)}
 .hero .wrap{display:grid;gap:40px;align-items:center}
-.hero h1{font-size:clamp(2.6rem,7.4vw,5.2rem);margin-top:18px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.5rem);margin-top:18px;line-height:1.08;text-wrap:balance}
 .hero p.sub{margin-top:22px;color:var(--muted);font-size:1.15rem;max-width:30em}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.72rem;letter-spacing:.12em;font-weight:600;color:var(--gold-ink)}
@@ -215,6 +215,9 @@ html[lang="el"] .lang [data-set="el"],html[lang="en"] .lang [data-set="en"]{back
 .pack.pop .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .pack .flag{position:absolute;top:-13px;left:26px;background:var(--gold);color:var(--ink);font-size:.72rem;font-weight:600;letter-spacing:.08em;padding:6px 14px;border-radius:999px;text-transform:uppercase}
 .fine{margin-top:26px;color:var(--muted);font-size:.88rem;max-width:56em}
+.offer{margin-top:22px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);max-width:56em;font-size:.98rem;line-height:1.6}
+.fh{font-size:1.2rem;margin-bottom:4px}
+.fsub{color:var(--muted);font-size:.92rem;margin-bottom:12px}
 @media(min-width:900px){.packs{grid-template-columns:repeat(3,1fr)}}
 
 /* process */
@@ -386,7 +389,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
 @media(prefers-reduced-motion:reduce){.rv,.rv.pre{transition:none;opacity:1;transform:none}}
 
 /* audit redesign: fewer boxes, plainer hierarchy */
-.hero h1{font-size:clamp(2.6rem,6.4vw,4.8rem)}
+.hero h1{font-size:clamp(2rem,4.6vw,3.5rem)}
 .case{border:0;background:none;padding:0;border-radius:0}
 .flow span{background:none;border:0;padding:0 2px;color:var(--ink)}
 .rows{display:grid;gap:clamp(56px,8vw,96px)}
@@ -519,10 +522,10 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
 <section class="hero">
   <div class="wrap">
     <div class="rv">
-      <h1><span class="el">Οικονομικά Websites για όλες τις επιχειρήσεις.</span><span class="en">Affordable websites for every business.</span></h1>
-      <p class="sub"><span class="el">Καθαρές, γρήγορες ιστοσελίδες που μετατρέπουν τους followers σου σε κλεισμένα ραντεβού.</span><span class="en">Clean, fast websites that turn your followers into booked appointments.</span></p>
+      <h1><span class="el">Η επιχείρησή σου αξίζει περισσότερους πελάτες. Ξεκίνα με τη σωστή ιστοσελίδα.</span><span class="en">Your business deserves more clients. Start with the right website.</span></h1>
+      <p class="sub"><span class="el">Φτιάχνουμε σύγχρονες, γρήγορες ιστοσελίδες για επαγγελματίες υπηρεσιών, με online κρατήσεις, άμεση επικοινωνία και καλύτερη online παρουσία.</span><span class="en">We build modern, fast websites for service professionals, with online booking, direct contact and a stronger online presence.</span></p>
       <div class="ctas">
-        <a class="btn" href="#contact" data-pick="mockup"><span class="el">Δωρεάν mockup</span><span class="en">Free mockup</span></a>
+        <a class="btn" href="#contact" data-pick="mockup"><span class="el">Ζήτησε δωρεάν δείγμα ιστοσελίδας</span><span class="en">Request a free website sample</span></a>
         <a class="btn ghost" href="#work"><span class="el">Δες δείγματα</span><span class="en">See samples</span></a>
       </div>
     </div>
@@ -562,7 +565,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
 <div class="strip">
   <div class="wrap">
     <ul>
-      <li><span class="el">Παράδοση σε 3–7 ημέρες</span><span class="en">Delivered in 3–7 days</span></li>
+      <li><span class="el">Παράδοση σε 3–5 εργάσιμες</span><span class="en">Delivered in 3–5 working days</span></li>
       <li><span class="el">100% Mobile-First</span><span class="en">100% Mobile-First</span></li>
       <li><span class="el">Έτοιμο για Google &amp; Booking</span><span class="en">Ready for Google &amp; Booking</span></li>
     </ul>
@@ -633,6 +636,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
         </div></div></div><div class="row-text"><h3>Nostos Bistro &amp; Deli</h3>
           <p><span class="el">Ψηφιακό μενού έτοιμο για QR, ροή κράτησης τραπεζιού, ωράριο λειτουργίας και άμεσες οδηγίες διαδρομής.</span><span class="en">Digital menu with QR readiness, table reservation flow, opening hours and direct directions.</span></p></div></article>
 </div>
+    <p class="offer"><span class="el"><b>Δες πώς θα μπορούσε να είναι η ιστοσελίδα της επιχείρησής σου</b>, πριν αποφασίσεις να επενδύσεις. Ετοιμάζουμε ένα δωρεάν preview προσαρμοσμένο στον κλάδο σου, χωρίς υποχρέωση αγοράς.</span><span class="en"><b>See how your business website could look</b> before you decide to invest. We prepare a free preview tailored to your industry, with no obligation to buy.</span></p>
     <p class="fine"><span class="el">Τα παραδείγματα είναι concept σχεδιάσεις, όχι αναφορές πελατών.</span><span class="en">These samples are design concepts, not client references.</span></p>
   </div>
 </section>
@@ -686,7 +690,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
 <!-- 4b · CTA BAND -->
 <section class="cta-band" aria-label="Free mockup">
   <div class="wrap cta-in">
-    <p class="cta-t"><span class="el">Θέλεις πρώτα να δεις το site σου;</span><span class="en">Want to see your site first?</span></p>
+    <p class="cta-t"><span class="el">Δες πώς θα μπορούσε να είναι η ιστοσελίδα της επιχείρησής σου, πριν αποφασίσεις.</span><span class="en">See how your business website could look before you decide.</span></p>
     <a class="btn cta-b" href="#contact" data-pick="mockup"><span class="el">Δωρεάν mockup</span><span class="en">Free mockup</span></a>
   </div>
 </section>
@@ -705,7 +709,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       </div>
       <div class="step rv">
         <div class="n">02</div>
-        <div><h3><span class="el">Φτιάχνουμε &amp; Ρυθμίζουμε</span><span class="en">We build and set up</span></h3><div class="t"><span class="el">2–5 ΗΜΕΡΕΣ</span><span class="en">2–5 DAYS</span></div></div>
+        <div><h3><span class="el">Φτιάχνουμε &amp; Ρυθμίζουμε</span><span class="en">We build and set up</span></h3><div class="t"><span class="el">3–5 ΕΡΓΑΣΙΜΕΣ</span><span class="en">3–5 WORKING DAYS</span></div></div>
         <p><span class="el">Στήνουμε το design, το σύστημα κρατήσεων ή πληρωμών, τα κείμενα, το τοπικό SEO για Google και όλα τα απαραίτητα νομικά/GDPR στοιχεία.</span><span class="en">We set up the design, the booking or payment system, the copy, local SEO for Google and all the required legal/GDPR elements.</span></p>
       </div>
       <div class="step rv">
@@ -781,8 +785,8 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
 <section class="sec contact" id="contact">
   <div class="wrap cgrid">
     <div class="rv">
-      <h2 style="margin-top:14px"><span class="el">Έτοιμος να μετατρέψεις επισκέπτες σε πελάτες;</span><span class="en">Ready to turn visitors into clients?</span></h2>
-      <p class="lead"><span class="el">Στείλε μας λίγα στοιχεία και θα ετοιμάσουμε ένα δωρεάν δείγμα για την επιχείρησή σου.</span><span class="en">Send us a few details and we will prepare a free sample for your business.</span></p>
+      <h2 style="margin-top:14px"><span class="el">Ας δημιουργήσουμε την ιστοσελίδα της επιχείρησής σου.</span><span class="en">Let’s build your business website.</span></h2>
+      <p class="lead"><span class="el">Ξεκίνα με ένα δωρεάν δείγμα και δες πώς μπορεί να παρουσιαστεί η επιχείρησή σου online.</span><span class="en">Start with a free sample and see how your business can look online.</span></p>
       <div class="chan">
         <a href="https://wa.me/306994661658" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>WhatsApp</a>
         <a href="mailto:hello@aureliandigital.gr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.200L4.500 7H4v.6l8 5.400 8-5.400V7h-.5L12 12.200Z"/></svg>Email</a>
@@ -801,6 +805,8 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       <form id="lead" novalidate>
         <div class="fstep"><span id="stepLabel">1 / 2</span><i></i></div>
         <fieldset data-s="1">
+          <h3 class="fh"><span class="el">Πες μας λίγα πράγματα για την επιχείρησή σου.</span><span class="en">Tell us a little about your business.</span></h3>
+          <p class="fsub"><span class="el">Θα ετοιμάσουμε ένα δείγμα ιστοσελίδας προσαρμοσμένο σε εσένα.</span><span class="en">We will prepare a website sample tailored to you.</span></p>
           <legend class="sr"><span class="el">Βήμα 1</span><span class="en">Step 1</span></legend>
           <div>
             <label class="l" for="f-name"><span class="el">Όνομα</span><span class="en">Name</span></label>
@@ -824,6 +830,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
             <p class="err" id="e-phone" role="alert"></p>
           </div>
           <button class="btn block" type="button" id="next"><span class="el">Συνέχεια</span><span class="en">Continue</span></button>
+          <p class="fine" style="margin-top:10px;text-align:center"><span class="el">Χωρίς υποχρέωση αγοράς.</span><span class="en">No obligation to buy.</span></p>
         </fieldset>
 
         <fieldset data-s="2" hidden>
@@ -859,7 +866,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       </form>
 
       <div class="done" id="done" hidden aria-live="polite">
-        <h3><span class="el">Τα στοιχεία σου είναι έτοιμα.</span><span class="en">Your details are ready.</span></h3>
+        <h3><span class="el">Το αίτημά σου είναι έτοιμο.</span><span class="en">Your request is ready.</span></h3>
         <p><span class="el">Για να φτάσει το μήνυμα σε εμάς, πάτα ένα από τα κουμπιά. Το μήνυμα είναι ήδη γραμμένο.</span><span class="en">To get the message to us, tap one of the buttons. The message is already written.</span></p>
         <div class="sum" id="sum"></div>
         <div class="acts">
@@ -1043,7 +1050,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       eName:'Γράψε το όνομά σου.',eBiz:'Διάλεξε είδος επιχείρησης.',ePhone:'Γράψε ένα έγκυρο τηλέφωνο (τουλάχιστον 10 ψηφία).',
       eConsent:'Χρειάζεται η συγκατάθεσή σου για να συνεχίσουμε.',
       copied:'Αντιγράφηκε',copyFail:'Επίλεξε και αντίγραψε τον αριθμό',
-      hi:'Γεια σας, είμαι ',want:'Θα ήθελα: ',pack:'Πακέτο: ',phone:'Τηλέφωνο: ',biz:'Επιχείρηση: ',note:'Μήνυμα: ',
+      intro:'Γεια σας! Ενδιαφέρομαι για ένα δωρεάν δείγμα ιστοσελίδας για την επιχείρησή μου.',name:'Όνομα: ',pack:'Πακέτο ενδιαφέροντος: ',phone:'Τηλέφωνο: ',biz:'Επιχείρηση: ',note:'Μήνυμα: ',outro:'Θα ήθελα να συζητήσουμε τη δημιουργία ιστοσελίδας για την επιχείρησή μου.',
       subj:'Αίτημα για δωρεάν mockup'
     },
     en:{
@@ -1052,7 +1059,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       eName:'Please enter your name.',eBiz:'Please choose a business type.',ePhone:'Please enter a valid phone number (at least 10 digits).',
       eConsent:'We need your consent to continue.',
       copied:'Copied',copyFail:'Select and copy the number',
-      hi:'Hello, I am ',want:'I would like: ',pack:'Package: ',phone:'Phone: ',biz:'Business: ',note:'Message: ',
+      intro:'Hello! I am interested in a free website sample for my business.',name:'Name: ',pack:'Package of interest: ',phone:'Phone: ',biz:'Business: ',note:'Message: ',outro:'I would like to discuss creating a website for my business.',
       subj:'Free mockup request'
     }
   };
@@ -1152,11 +1159,13 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   var lastMsg='';
   function buildMsg(){
     var t=T[lang],b=$('input[name=biz]:checked'),pk=$('#f-pack'),opt=pk.options[pk.selectedIndex];
-    var lines=[t.hi+$('#f-name').value.trim()+'.',
+    var lines=[t.intro,'',
+      t.name+$('#f-name').value.trim(),
       t.biz+(b?b.getAttribute('data-'+lang):''),
-      t.pack+opt.getAttribute('data-'+lang),
-      t.phone+$('#f-phone').value.trim()];
-    var m=$('#f-msg').value.trim(); if(m) lines.push(t.note+m);
+      t.phone+$('#f-phone').value.trim(),
+      t.pack+opt.getAttribute('data-'+lang)];
+    var m=$('#f-msg').value.trim(); lines.push(t.note+(m||'-'));
+    lines.push('',t.outro);
     return lines.join('\n');
   }
   form.addEventListener('submit',function(e){
