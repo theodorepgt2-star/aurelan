@@ -587,7 +587,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   .hero .ctas{margin-top:26px;gap:12px}
   body p,body li,body summary,body label,body .lead{font-size:1.02rem;line-height:1.6}
   .sec-lead,.fine,.pk-for,.pk-note,.pk-cap,.pk-more ul,.rc li,.rc ul,.split2 p,.offer,.cookie p{font-size:1rem;line-height:1.55}
-  .cookie p{font-size:.95rem}
+  .cookie p{font-size:.9rem;line-height:1.5}
   .stat span{font-size:1.02rem}
   .stat small{font-size:.98rem}
   .otp,.split2 small{font-size:.85rem;letter-spacing:.06em}
@@ -595,6 +595,15 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   .sec-head{margin-bottom:28px}
   .cbtn{font-size:1rem;min-height:48px}
   .pk-body{padding:24px 22px 26px}
+}
+
+/* ---- mobile: full-width testimonial and FAQ ---- */
+@media(max-width:767px){
+  .faq{max-width:none;width:100%}
+  .quote,.quote-card{max-width:none;width:100%;margin-inline:0}
+  .quote-sec{padding-inline:0}
+  .quote-sec .wrap{padding-inline:20px}
+  .quote-sec .wrap > *{width:100%}
 }
 </style>
 
