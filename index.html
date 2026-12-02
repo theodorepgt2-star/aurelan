@@ -570,6 +570,14 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
 .rc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--muted);font-size:.95rem;max-width:56em}
 .rc li{display:grid;grid-template-columns:16px 1fr;gap:10px}
 .rc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted);margin-top:.6em;justify-self:center}
+
+/* ---- mobile pass ---- */
+.stats{grid-template-columns:1fr 1fr;gap:20px 16px}
+.stat{min-width:0}
+.pk-more summary{min-height:44px;display:flex;align-items:center}
+.cookie p button{min-height:44px;display:inline-flex;align-items:center;vertical-align:middle}
+@media(max-width:899px){.pk .flag{position:static;align-self:flex-start;margin-bottom:6px}}
+@media(max-width:479px){.cookie{padding-top:14px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.cookie .in{gap:12px}.cbtn{min-height:46px}}
 </style>
 
 <header class="hdr">
