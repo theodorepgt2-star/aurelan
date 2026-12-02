@@ -578,6 +578,24 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
 .cookie p button{min-height:44px;display:inline-flex;align-items:center;vertical-align:middle}
 @media(max-width:899px){.pk .flag{position:static;align-self:flex-start;margin-bottom:6px}}
 @media(max-width:479px){.cookie{padding-top:14px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.cookie .in{gap:12px}.cbtn{min-height:46px}}
+
+/* ---- mobile readability + first screen = hero ---- */
+@media(max-width:767px){
+  .hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;align-items:center}
+  .hero .wrap{width:100%;gap:36px}
+  .hero p.sub{margin-top:20px;font-size:1.08rem;line-height:1.6}
+  .hero .ctas{margin-top:26px;gap:12px}
+  body p,body li,body summary,body label,body .lead{font-size:1.02rem;line-height:1.6}
+  .sec-lead,.fine,.pk-for,.pk-note,.pk-cap,.pk-more ul,.rc li,.rc ul,.split2 p,.offer,.cookie p{font-size:1rem;line-height:1.55}
+  .cookie p{font-size:.95rem}
+  .stat span{font-size:1.02rem}
+  .stat small{font-size:.98rem}
+  .otp,.split2 small{font-size:.85rem;letter-spacing:.06em}
+  .sec{padding-block:56px}
+  .sec-head{margin-bottom:28px}
+  .cbtn{font-size:1rem;min-height:48px}
+  .pk-body{padding:24px 22px 26px}
+}
 </style>
 
 <header class="hdr">
