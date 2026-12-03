@@ -1064,7 +1064,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       <div class="done" id="booked" hidden aria-live="polite">
         <h3 tabindex="-1"><span class="el">Το ραντεβού σου κλείστηκε.</span><span class="en">Your appointment is booked.</span></h3>
         <p id="booked-when"></p>
-        <p><span class="el">Θα λάβεις SMS επιβεβαίωσης στο τηλέφωνό σου. Για αλλαγή ή ακύρωση γράψε μας στο hello@aureliandigital.gr, έως 24 ώρες πριν.</span><span class="en">You will get a confirmation SMS on your phone. To change or cancel, email hello@aureliandigital.gr at least 24 hours before.</span></p>
+        <p><span class="el">Για αλλαγή ή ακύρωση γράψε μας στο hello@aureliandigital.gr, έως 24 ώρες πριν.</span><span class="en">To change or cancel, email hello@aureliandigital.gr at least 24 hours before.</span></p>
       </div>
       <div class="done" id="done" hidden aria-live="polite">
         <h3><span class="el">Το αίτημά σου είναι έτοιμο.</span><span class="en">Your request is ready.</span></h3>
@@ -1239,7 +1239,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var root=document.documentElement;
   var NUM_INTL='306994661658', NUM_SHOW='+30 699 466 1658', MAIL='hello@aureliandigital.gr';
-  var BOOKING_API=''; /* Worker URL after deploy, e.g. https://aurelian-booking.<subdomain>.workers.dev. Empty = WhatsApp/email flow only */
+  var BOOKING_API='https://websites.aureliandigital.workers.dev'; /* Worker URL. Empty = WhatsApp/email flow only */
   var WEBHOOK_URL=''; /* optional: set to your endpoint (e.g. Make/Zapier/n8n) to also POST leads as JSON */
 
   function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
