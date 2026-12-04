@@ -1416,7 +1416,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
           box.appendChild(inp);box.appendChild(lb);
         });
       })
-      .catch(function(){if(my!==slotReq)return;slotsDown=true;msg.textContent=T[lang].slotDown});
+      .catch(function(err){if(my!==slotReq)return;slotsDown=true;msg.textContent=T[lang].slotDown+' ('+(err&&err.message||'error')+')'});
   }
   function sendBooking(dd,tm){
     var btn=$('#submit');btn.disabled=true;
