@@ -108,7 +108,8 @@ html[lang="el"] .lang [data-set="el"],html[lang="en"] .lang [data-set="en"]{back
 .stage{font-size:calc(100cqw/40);width:100%;aspect-ratio:4/3.1;position:relative;perspective:1500px;perspective-origin:50% 40%}
 .scene{position:absolute;inset:0;transform-style:preserve-3d;animation:floaty 7s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8em)}}
-.stage.live .scene{animation:none;will-change:transform}
+.stage.live .scene{animation:spinIn 1.6s cubic-bezier(.16,1,.3,1) 1;will-change:transform}
+@keyframes spinIn{from{transform:rotateX(7deg) rotateY(343deg)}to{transform:rotateX(7deg) rotateY(-17deg)}}
 .glow{position:absolute;left:6%;right:6%;bottom:2%;height:6%;background:radial-gradient(closest-side,rgba(15,42,74,.22),transparent);filter:blur(6px)}
 .dev{position:absolute;background:#fff;box-shadow:var(--shadow);overflow:hidden;color:#0F2A4A}
 .browser{left:1.5em;top:2.5em;width:28.5em;height:19.5em;border-radius:.9em;border:1px solid #cfe3e8;transform:translateZ(0)}
@@ -141,7 +142,7 @@ html[lang="el"] .lang [data-set="el"],html[lang="en"] .lang [data-set="en"]{back
   .phone{transform:none}
   .browser{transform:none}
 }
-@media(prefers-reduced-motion:reduce){.scene{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.scene,.stage.live .scene{animation:none}html{scroll-behavior:auto}}
 
 /* proof */
 .strip{border-top:1px solid var(--line);padding-block:28px;background:var(--surface)}
@@ -1304,20 +1305,16 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   var stage=$('#stage'),scene=$('#scene');
   var mqD=matchMedia('(min-width:768px)'),mqR=matchMedia('(prefers-reduced-motion: reduce)');
   var mx=0,my=0,cx=0,cy=0,raf=0,inView=true,t0=performance.now();
-  var spin0=null,SPIN_MS=1600;
-  function pose(t){
-    if(spin0===null)spin0=t;
-    var p=Math.min((t-spin0)/SPIN_MS,1),e=1-Math.pow(1-p,3);
-    var ry=-17+360*(1-e)+cx*4;
-    var rx=7-cy*2.5;
+  function pose(){
+    var ry=-17+cx*4, rx=7-cy*2.5;
     scene.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
   }
   function loop(t){
-    cx+=(mx-cx)*.035; cy+=(my-cy)*.035; pose(t);
+    cx+=(mx-cx)*.035; cy+=(my-cy)*.035; pose();
     raf=inView&&!document.hidden?requestAnimationFrame(loop):0;
   }
   function start3d(){
-    stage.classList.remove('live'); scene.style.transform=''; spin0=null;
+    stage.classList.remove('live'); scene.style.transform='';
     if(!mqD.matches) return;
     stage.classList.add('live');
     if(mqR.matches){scene.style.transform='rotateX(7deg) rotateY(-17deg)';return}
