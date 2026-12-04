@@ -1304,26 +1304,29 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   var stage=$('#stage'),scene=$('#scene');
   var mqD=matchMedia('(min-width:768px)'),mqR=matchMedia('(prefers-reduced-motion: reduce)');
   var mx=0,my=0,cx=0,cy=0,raf=0,inView=true,t0=performance.now();
+  var spin0=null,SPIN_MS=1600;
   function pose(t){
-    var s=(t-t0)/1000,sp=Math.min(scrollY/700,1);
-    var ry=-17;
-    var rx=7;
-    var ty=Math.sin(s*.5)*2;
-    scene.style.transform='translateY('+ty.toFixed(2)+'px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+    if(spin0===null)spin0=t;
+    var p=Math.min((t-spin0)/SPIN_MS,1),e=1-Math.pow(1-p,3);
+    var ry=-17+360*(1-e)+cx*4;
+    var rx=7-cy*2.5;
+    scene.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
   }
   function loop(t){
-    cx+=(mx-cx)*.06; cy+=(my-cy)*.06; pose(t);
+    cx+=(mx-cx)*.035; cy+=(my-cy)*.035; pose(t);
     raf=inView&&!document.hidden?requestAnimationFrame(loop):0;
   }
   function start3d(){
-    stage.classList.remove('live'); scene.style.transform='';
+    stage.classList.remove('live'); scene.style.transform=''; spin0=null;
     if(!mqD.matches) return;
     stage.classList.add('live');
     if(mqR.matches){scene.style.transform='rotateX(7deg) rotateY(-17deg)';return}
     if(!raf) raf=requestAnimationFrame(loop);
   }
   document.addEventListener('pointermove',function(e){
-    if(!mqD.matches)return; mx=(e.clientX/innerWidth-.5)*2; my=(e.clientY/innerHeight-.5)*2;
+    if(!mqD.matches)return; var r=stage.getBoundingClientRect();
+    mx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2)));
+    my=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height/2)));
   },{passive:true});
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(inView&&!raf&&stage.classList.contains('live')&&!mqR.matches)raf=requestAnimationFrame(loop)}).observe($('#stagewrap'));
