@@ -1254,7 +1254,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       eConsent:'Χρειάζεται η συγκατάθεσή σου για να συνεχίσουμε.',
       copied:'Αντιγράφηκε',copyFail:'Επίλεξε και αντίγραψε τον αριθμό',
       intro:'Γεια σας! Ενδιαφέρομαι για ένα δωρεάν δείγμα ιστοσελίδας για την επιχείρησή μου.',name:'Όνομα: ',pack:'Πακέτο ενδιαφέροντος: ',phone:'Τηλέφωνο: ',biz:'Επιχείρηση: ',note:'Μήνυμα: ',outro:'Θα ήθελα να συζητήσουμε τη δημιουργία ιστοσελίδας για την επιχείρησή μου.',
-      subj:'Αίτημα για δωρεάν mockup',bookedWhen:'Ραντεβού: ',eDate:'Διάλεξε ημέρα.',eSlot:'Διάλεξε ώρα.',eTaken:'Η ώρα μόλις κλείστηκε. Διάλεξε άλλη.',eInvalid:'Έλεγξε το τηλέφωνο και δοκίμασε ξανά.',slotLoading:'Φόρτωση ωρών…',slotNone:'Δεν υπάρχουν ελεύθερες ώρες αυτή την ημέρα. Δοκίμασε άλλη ημέρα.',slotDown:'Οι ώρες δεν φορτώνουν αυτή τη στιγμή. Στείλε το αίτημα και θα σε καλέσουμε για ραντεβού.',when:'Επιθυμητή ώρα: '
+      subj:'Αίτημα για δωρεάν mockup',bookedWhen:'Ραντεβού: ',eDate:'Διάλεξε ημέρα.',eSlot:'Διάλεξε ώρα.',eTaken:'Η ώρα μόλις κλείστηκε. Διάλεξε άλλη.',eInvalid:'Έλεγξε το τηλέφωνο και δοκίμασε ξανά.',slotLoading:'Φόρτωση ωρών…',slotNone:'Δεν υπάρχουν ελεύθερες ώρες αυτή την ημέρα. Δοκίμασε άλλη ημέρα.',slotDown:'Οι ώρες δεν φορτώνουν αυτή τη στιγμή. Δοκίμασε ξανά σε λίγο.',when:'Επιθυμητή ώρα: ',eNet:'Δεν μπορέσαμε να κλείσουμε το ραντεβού τώρα. Δοκίμασε ξανά σε λίγο.'
     },
     en:{
       title:'Aurelian Digital · Websites and online booking for businesses in Greece',
@@ -1263,7 +1263,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
       eConsent:'We need your consent to continue.',
       copied:'Copied',copyFail:'Select and copy the number',
       intro:'Hello! I am interested in a free website sample for my business.',name:'Name: ',pack:'Package of interest: ',phone:'Phone: ',biz:'Business: ',note:'Message: ',outro:'I would like to discuss creating a website for my business.',
-      subj:'Free mockup request',bookedWhen:'Appointment: ',eDate:'Please choose a day.',eSlot:'Please choose a time.',eTaken:'That time was just taken. Please choose another.',eInvalid:'Please check your phone number and try again.',slotLoading:'Loading times…',slotNone:'No free times on this day. Try another day.',slotDown:'Times are not loading right now. Send your request and we will call you to book.',when:'Preferred time: '
+      subj:'Free mockup request',bookedWhen:'Appointment: ',eDate:'Please choose a day.',eSlot:'Please choose a time.',eTaken:'That time was just taken. Please choose another.',eInvalid:'Please check your phone number and try again.',slotLoading:'Loading times…',slotNone:'No free times on this day. Try another day.',slotDown:'Times are not loading right now. Please try again in a moment.',when:'Preferred time: ',eNet:'We could not book the appointment right now. Please try again in a moment.'
     }
   };
   var lang='el';
@@ -1429,7 +1429,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
         if(!r.ok)throw new Error('http '+r.status);
         showBooked(dd,tm);
       })
-      .catch(function(){btn.disabled=false;showWhatsApp(dd,tm)});
+      .catch(function(){btn.disabled=false;setErr('e-slot','eNet')});
   }
   var slotsDown=false;
   if(BOOKING_API){
@@ -1445,7 +1445,8 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
     var c=$('#f-consent');
     if(!c.checked){setErr('e-consent','eConsent');c.setAttribute('aria-invalid','true');c.focus();return}
     setErr('e-consent','');c.setAttribute('aria-invalid','false');
-    if(BOOKING_API&&!slotsDown){
+    if(BOOKING_API){
+      if(slotsDown){loadSlots();return}
       var dd=$('#f-date').value,tk=$('input[name=time]:checked');
       if(!dd){setErr('e-slot','eDate');$('#f-date').focus();return}
       if(!tk){setErr('e-slot','eSlot');return}
