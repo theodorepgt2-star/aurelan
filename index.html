@@ -108,7 +108,8 @@ html[lang="el"] .lang [data-set="el"],html[lang="en"] .lang [data-set="en"]{back
 .stage{font-size:calc(100cqw/40);width:100%;aspect-ratio:4/3.1;position:relative;perspective:1500px;perspective-origin:50% 40%}
 .scene{position:absolute;inset:0;transform-style:preserve-3d;animation:floaty 7s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8em)}}
-.stage.live .scene{animation:spinIn 1.6s cubic-bezier(.16,1,.3,1) 1;will-change:transform}
+.stage.live:not(.spun) .scene{animation:spinIn 1.6s cubic-bezier(.16,1,.3,1) 1;will-change:transform}
+.stage.live.spun .scene{animation:none;will-change:transform}
 @keyframes spinIn{from{transform:rotateX(7deg) rotateY(343deg)}to{transform:rotateX(7deg) rotateY(-17deg)}}
 .glow{position:absolute;left:6%;right:6%;bottom:2%;height:6%;background:radial-gradient(closest-side,rgba(15,42,74,.22),transparent);filter:blur(6px)}
 .dev{position:absolute;background:#fff;box-shadow:var(--shadow);overflow:hidden;color:#0F2A4A}
@@ -142,7 +143,7 @@ html[lang="el"] .lang [data-set="el"],html[lang="en"] .lang [data-set="en"]{back
   .phone{transform:none}
   .browser{transform:none}
 }
-@media(prefers-reduced-motion:reduce){.scene,.stage.live .scene{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.scene,.stage.live .scene,.stage.live:not(.spun) .scene{animation:none}html{scroll-behavior:auto}}
 
 /* proof */
 .strip{border-top:1px solid var(--line);padding-block:28px;background:var(--surface)}
@@ -1305,6 +1306,7 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   var stage=$('#stage'),scene=$('#scene');
   var mqD=matchMedia('(min-width:768px)'),mqR=matchMedia('(prefers-reduced-motion: reduce)');
   var mx=0,my=0,cx=0,cy=0,raf=0,inView=true,t0=performance.now();
+  scene.addEventListener('animationend',function(){stage.classList.add('spun')});
   function pose(){
     var ry=-17+cx*4, rx=7-cy*2.5;
     scene.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
@@ -1434,8 +1436,8 @@ dialog::backdrop{background:rgba(15,42,74,.55)}
   var slotsDown=false;
   if(BOOKING_API){
     var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-    var mx=new Date(today+'T12:00:00Z');mx.setUTCDate(mx.getUTCDate()+15);
-    $('#f-date').min=today;$('#f-date').max=mx.toISOString().slice(0,10);
+    var maxDay=new Date(today+'T12:00:00Z');maxDay.setUTCDate(maxDay.getUTCDate()+15);
+    $('#f-date').min=today;$('#f-date').max=maxDay.toISOString().slice(0,10);
     $('#slotbox').hidden=false;
     $('#f-date').addEventListener('change',loadSlots);
   }
